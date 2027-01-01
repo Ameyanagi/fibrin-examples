@@ -6,7 +6,7 @@
 
 ## Start with a frame
 
-[Bloodshot](https://github.com/anomalyco/bloodshot/tree/7a3ff70e380fd9d62ac6f72aba1c99cf128e4891) is a 3D renderer written in Blood. In this example a camera moves around a ceramic cup over 120 frames. Once you’ve installed the example, you can save one frame from Python.
+[Bloodshot](https://github.com/anomalyco/bloodshot/tree/a4ad8321fb685638162e38f2cd6b572f6c2b6d7e) is a 3D renderer written in Blood. In this example a camera moves around a ceramic cup over 120 frames. Once you’ve installed the example, you can save one frame from Python.
 
 ```python
 import bloodshot
@@ -39,7 +39,7 @@ The GitHub ZIP contains the source code. Extract it, install [uv](https://docs.a
 
 ```sh
 BLOODSHOT_TRACE=cpu BLOODSHOT_SPP=2 make demo \
-  FIBRIN=git+https://github.com/Ameyanagi/fibrin.git@957c037f1cbf2081a7ece92a4f91df7032ec8bba
+  FIBRIN=git+https://github.com/Ameyanagi/fibrin.git@9f34ceb7af440f9896cef22f9d408af336427200
 ```
 
 This downloads the pinned compiler and renderer, builds the Python package and runs [the two-line example](bloodshot-python/examples/still.py). Open `dist/cup.png`. To try your own call, start `.venv/bin/python` and paste the Python code above.
@@ -110,4 +110,4 @@ If your system uses different shared-library versions, rebuild against your inst
 
 ## Provenance
 
-The [source preparation script](bloodshot-python/scripts/prepare.py) pins Bloodshot, Blood 0.0.28 and wgpu-native v29.0.1.1. Celadon’s scene, camera and material come from [the upstream study](https://github.com/anomalyco/bloodshot/blob/7a3ff70e380fd9d62ac6f72aba1c99cf128e4891/src/examples/flagship/celadon.blood). The checked-in PNG and MP4 came from this extension using Vulkan at the authored settings. Both benchmark reports use CPU tracing. The wheel includes the upstream notices. System libraries and the FFmpeg executable are supplied by the host.
+The [source preparation script](bloodshot-python/scripts/prepare.py) pins Bloodshot, Blood 0.0.30 and wgpu-native v29.0.1.1. Celadon’s scene, camera and material come from [the upstream study](https://github.com/anomalyco/bloodshot/blob/a4ad8321fb685638162e38f2cd6b572f6c2b6d7e/src/examples/flagship/celadon.blood). The checked-in PNG and MP4 came from this extension using Vulkan at the authored settings. Both benchmark reports use CPU tracing. The wheel includes the upstream notices. System libraries and the FFmpeg executable are supplied by the host.

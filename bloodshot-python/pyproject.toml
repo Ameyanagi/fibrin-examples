@@ -15,6 +15,6 @@ module-name = "bloodshot._native"
 namespace = "pyshot"
 manifest-path = "bridge/package.blood"
 native-inputs = ["src/**/*.h", "src/**/*.inc", "pkg/ui/linux/**/*.c", "pkg/ui/mac/shaders.metallib"]
-toolchain = "0.0.28"
+toolchain = "0.0.30"
 explicit = true
 include = ["examples/*.py", "tests/*.py", "benchmarks/*.py", "benchmarks/*.md", "benchmarks/results/*.json", "scripts/*.py", "scripts/*.sh"]

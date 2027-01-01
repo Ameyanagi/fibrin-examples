@@ -1,6 +1,6 @@
 # Wrap Bloodshot with Fibrin
 
-This example makes three functions available from the native `bloodshot._native` module. They are re-exported by `bloodshot`. The scope is the [Celadon study](https://github.com/anomalyco/bloodshot/blob/7a3ff70e380fd9d62ac6f72aba1c99cf128e4891/src/examples/flagship/celadon.blood) and Bloodshot’s frame clock. The renderer, geometry and timeline stay in Blood.
+This example makes three functions available from the native `bloodshot._native` module. They are re-exported by `bloodshot`. The scope is the [Celadon study](https://github.com/anomalyco/bloodshot/blob/a4ad8321fb685638162e38f2cd6b572f6c2b6d7e/src/examples/flagship/celadon.blood) and Bloodshot’s frame clock. The renderer, geometry and timeline stay in Blood.
 
 ## 1. Pick the Python API
 
@@ -61,7 +61,7 @@ module-name = "bloodshot._native"
 namespace = "pyshot"
 manifest-path = "bridge/package.blood"
 native-inputs = ["src/**/*.h", "src/**/*.inc", "pkg/ui/linux/**/*.c", "pkg/ui/mac/shaders.metallib"]
-toolchain = "0.0.28"
+toolchain = "0.0.30"
 explicit = true
 ```
 
@@ -69,7 +69,7 @@ explicit = true
 
 ## 4. Build and import
 
-From the examples repository, run `make install`. The build uses [Bloodshot 7a3ff70](https://github.com/anomalyco/bloodshot/tree/7a3ff70e380fd9d62ac6f72aba1c99cf128e4891), pinned to the same Blood 0.0.28 compiler as Fibrin. [Preparation](scripts/prepare.py) copies the workspace into a build directory, replaces the tools member with the bridge, omits executable entry points and enables position-independent C code. The renderer and scene logic remain unchanged.
+From the examples repository, run `make install`. The build uses [Bloodshot a4ad832](https://github.com/anomalyco/bloodshot/tree/a4ad8321fb685638162e38f2cd6b572f6c2b6d7e), pinned to the same Blood 0.0.30 compiler as Fibrin. [Preparation](scripts/prepare.py) copies the workspace into a build directory, replaces the tools member with the bridge, omits executable entry points and enables position-independent C code. The renderer and scene logic remain unchanged.
 
 The build step shown in the film runs inside this prepared environment with the pinned compiler and wgpu-native paths. For a standard pip environment the essential commands are `fibrin build --release` followed by `pip install dist/*.whl`. [The automation](scripts/build.sh) also uses `--offline` for Blood, requests a source archive and places the results in the repository’s `dist/`. The Makefile installs that exact wheel with uv.
 

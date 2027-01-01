@@ -15,8 +15,8 @@ EXAMPLE = Path(__file__).resolve().parents[1]
 BUILD = EXAMPLE.parent / ".build"
 UPSTREAM = BUILD / "bloodshot"
 WORK = BUILD / "workspace"
-REVISION = "7a3ff70e380fd9d62ac6f72aba1c99cf128e4891"
-TOOLCHAIN = UPSTREAM / ".toolchain/blood-0.0.28-c3b7430d1"
+REVISION = "a4ad8321fb685638162e38f2cd6b572f6c2b6d7e"
+TOOLCHAIN = UPSTREAM / ".toolchain/blood-0.0.30-c28f09053"
 WGPU = "https://github.com/gfx-rs/wgpu-native/releases/download/v29.0.1.1/wgpu-linux-x86_64-release.zip"
 WGPU_HASH = "95a4d90c071005a98d03eab348beaa6b07e16eb00d1dcdb9f8348f75eb97ec5a"
 

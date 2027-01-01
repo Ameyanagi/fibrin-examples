@@ -8,10 +8,10 @@ Install [Blood](https://github.com/anomalyco/blood#get-started), Clang 16 or new
 
 ```sh
 cd pulse
-blood toolchain install 0.0.28
+blood toolchain install 0.0.30
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install numpy 'git+https://github.com/Ameyanagi/fibrin.git@957c037f1cbf2081a7ece92a4f91df7032ec8bba'
+python -m pip install numpy 'git+https://github.com/Ameyanagi/fibrin.git@9f34ceb7af440f9896cef22f9d408af336427200'
 fibrin develop --offline
 python example.py
 ```

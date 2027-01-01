@@ -6,7 +6,7 @@ export PATH="$PWD/.venv/bin:$PATH"
 build="$PWD/.build"
 ROOT="$build/bloodshot"
 export WGPU_HOME="$build/wgpu"
-export BLOOD="$ROOT/.toolchain/blood-0.0.28-c3b7430d1/bin/blood"
+export BLOOD="$ROOT/.toolchain/blood-0.0.30-c28f09053/bin/blood"
 export BLOOD_JOBS="${BLOOD_JOBS:-3}" BLOOD_CPU=generic BLOOD_OFFLINE=1
 export TMPDIR="$build/tmp" FIBRIN_CACHE_DIR="$build/cache"
 mkdir -p "$TMPDIR" "$FIBRIN_CACHE_DIR" "$PWD/dist"
