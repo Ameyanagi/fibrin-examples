@@ -1,8 +1,12 @@
 # Fibrin examples
 
-**[Bloodshot](bloodshot-python/README.md)** calls a real renderer written in Blood. **[Pulse](pulse/README.md)** shows the smaller case of a numeric loop working on a buffer Python already owns.
+[Fibrin](https://github.com/Ameyanagi/fibrin) turns code written in [Blood](https://github.com/anomalyco/blood), a compiled programming language, into a Python package. You install the package, import it and call a function.
+
+**[Download the example source](https://github.com/Ameyanagi/fibrin-examples/archive/refs/heads/main.zip)** · [Run it on Linux](#run-the-example-on-linux-x86-64) · [Read the wrapper tutorial](bloodshot-python/README.md)
 
 ## Start with a frame
+
+[Bloodshot](https://github.com/anomalyco/bloodshot/tree/7a3ff70e380fd9d62ac6f72aba1c99cf128e4891) is a 3D renderer written in Blood. In this example a camera moves around a ceramic cup over 120 frames. Once you’ve installed the example, you can save one frame from Python.
 
 ```python
 import bloodshot
@@ -14,26 +18,24 @@ bloodshot.still("cup.png", frame=57)
 
 [Watch the two-second camera move](bloodshot-python/media/celadon.mp4) · [Read the Blood wrapper](bloodshot-python/bridge/src/still.blood) · [See the measured results](bloodshot-python/benchmarks/README.md)
 
-The binding exposes the Celadon study from [Bloodshot](https://github.com/anomalyco/bloodshot/tree/7a3ff70e380fd9d62ac6f72aba1c99cf128e4891). It uses Fibrin to load the renderer in CPython. The Python example has no third-party Python runtime dependencies.
+The cup scene is part of the example. `"cup.png"` names the output file and `frame=57` picks a view. Change it to `frame=119` to see the last frame. The [wrapper](bloodshot-python/bridge/src/still.blood) is a small function that takes those arguments and calls Bloodshot. Fibrin makes it available to Python as `bloodshot.still`.
 
-## Run the zip on Linux x86-64
+For a smaller example, [Pulse](pulse/README.md) changes the volume of audio samples in a Python buffer.
 
-The download includes a native wheel built on Ubuntu 26.04 for standard CPython 3.11 or later. Its **Python** ABI is stable. The wheel still depends on compatible Linux libraries, including FFmpeg 8, the font and graphics stack and a Vulkan implementation. See [system requirements](#system-requirements) before installation. A physical GPU and a display are optional.
+## Run the example on Linux x86-64
 
-From the extracted `fibrin-examples` directory, run the following in a fresh virtual environment.
+The GitHub ZIP contains the source code. Extract it, install [uv](https://docs.astral.sh/uv/) and the [system requirements for building from source](#system-requirements), then open a terminal in the extracted folder. A physical GPU and a display are optional.
 
 ```sh
-python3 -m venv .demo
-.demo/bin/python -m pip install --no-index wheels/bloodshot_python-*.whl
-.demo/bin/python bloodshot-python/examples/timing.py
-BLOODSHOT_TRACE=cpu BLOODSHOT_SPP=2 .demo/bin/python bloodshot-python/examples/still.py
+BLOODSHOT_TRACE=cpu BLOODSHOT_SPP=2 make demo \
+  FIBRIN=git+https://github.com/Ameyanagi/fibrin.git@957c037f1cbf2081a7ece92a4f91df7032ec8bba
 ```
 
-Open `cup.png` in that directory. The last command uses two samples per pixel for a quick render. Omit both environment variables for Bloodshot’s automatic renderer selection and the scene’s authored 48 samples per pixel. Running `.demo/bin/python bloodshot-python/examples/movie.py` exports the entire silent movie. It uses the `ffmpeg` executable and may take several minutes.
+This downloads the pinned compiler and renderer, builds the Python package and runs [the two-line example](bloodshot-python/examples/still.py). Open `dist/cup.png`. To try your own call, start `.venv/bin/python` and paste the Python code above.
 
-## Build from source
+## Develop and benchmark the examples
 
-The checkout uses a sibling [Fibrin](https://github.com/Ameyanagi/fibrin) checkout with dependency service resolution and `native-inputs` support. The zip includes the matching Fibrin build wheel in `wheels/`. Set `FIBRIN=/path/to/fibrin` or point it to that wheel to override the default. This project uses [uv](https://docs.astral.sh/uv/) and GNU Make.
+For development, place a [Fibrin checkout](https://github.com/Ameyanagi/fibrin) beside the examples folder. The Makefile looks for `wheels/fibrin-*.whl` first, then `../fibrin`. Set `FIBRIN=/path/to/fibrin` or point it to the matching wheel to override the default. This project uses [uv](https://docs.astral.sh/uv/) and GNU Make.
 
 ```sh
 make showcase
@@ -55,6 +57,21 @@ The first build downloads pinned inputs, prepares an isolated workspace under `.
 | Package this example and both wheels | `make package` |
 
 After `make install`, try `.venv/bin/python -c 'import bloodshot; help(bloodshot.still)'`. Edit the files in [bridge/src](bloodshot-python/bridge/src), then run `make install` again. Files under `.build/workspace` are replaced on the next prepare.
+
+## Install a locally built kit
+
+Use these steps only if you have `bloodshot-python.zip` from `make package`. That kit contains a `wheels/` directory. For the GitHub source download, [build the example first](#run-the-example-on-linux-x86-64). The included wheel targets standard CPython 3.11 or later on Linux x86-64 with compatible libraries, including FFmpeg 8. See the [runtime requirements](#system-requirements) first.
+
+From the extracted `fibrin-examples` directory, run the following in a fresh virtual environment.
+
+```sh
+python3 -m venv .demo
+.demo/bin/python -m pip install --no-index wheels/bloodshot_python-*.whl
+.demo/bin/python bloodshot-python/examples/timing.py
+BLOODSHOT_TRACE=cpu BLOODSHOT_SPP=2 .demo/bin/python bloodshot-python/examples/still.py
+```
+
+Open `cup.png` in that directory. The last command uses two samples per pixel for a quick render. Omit both environment variables for Bloodshot’s automatic renderer selection and the scene’s authored 48 samples per pixel. Running `.demo/bin/python bloodshot-python/examples/movie.py` exports the entire silent movie. It uses the `ffmpeg` executable and may take several minutes.
 
 ## System requirements
 

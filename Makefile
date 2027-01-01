@@ -54,10 +54,10 @@ install: .venv/.bindings
 	bash $(SCRIPTS)/build.sh cli
 
 demo: install
-	cd dist && ../$(PYTHON) ../$(EXAMPLE)/examples/still.py
+	cd dist && "$(abspath $(PYTHON))" ../$(EXAMPLE)/examples/still.py
 
 movie: install
-	cd dist && ../$(PYTHON) ../$(EXAMPLE)/examples/movie.py
+	cd dist && "$(abspath $(PYTHON))" ../$(EXAMPLE)/examples/movie.py
 
 check: install .build/celadon
 	.venv/bin/ruff check $(EXAMPLE) pulse scripts
