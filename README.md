@@ -2,7 +2,7 @@
 
 [Fibrin](https://github.com/Ameyanagi/fibrin) turns code written in [Blood](https://github.com/anomalyco/blood), a compiled programming language, into a Python package. You install the package, import it and call a function.
 
-**[Download the example source](https://github.com/Ameyanagi/fibrin-examples/archive/refs/heads/main.zip)** · [Run it on Linux](#run-the-example-on-linux-x86-64) · [Read the wrapper tutorial](bloodshot-python/README.md)
+**[Download the example source](https://github.com/Ameyanagi/fibrin-examples/archive/refs/heads/main.zip)** · [Build Bloodshot](#run-the-example-on-linux-x86-64) · [Read the wrapper tutorial](bloodshot-python/README.md) · [Try Pulse with NumPy](pulse/README.md)
 
 ## Start with a frame
 
@@ -20,7 +20,18 @@ bloodshot.still("cup.png", frame=57)
 
 The cup scene is part of the example. `"cup.png"` names the output file and `frame=57` picks a view. Change it to `frame=119` to see the last frame. The [wrapper](bloodshot-python/bridge/src/still.blood) is a small function that takes those arguments and calls Bloodshot. Fibrin makes it available to Python as `bloodshot.still`.
 
-For a smaller example, [Pulse](pulse/README.md) changes the volume of audio samples in a Python buffer.
+## Try the soundtrack example
+
+[Pulse](pulse/README.md) doubles the amplitude of a NumPy array in place. [See the Blood loop](pulse/src/lib.blood), [run the Python example](pulse/README.md#run-pulse-on-its-own) or [follow the arguments through the wrapper](pulse/README.md#what-you-call-in-python). Pulse builds independently of Bloodshot.
+
+```python
+import numpy as np
+import pulse
+
+samples = np.array([0.104, 0.052, 0.110], dtype=np.float64)
+pulse.gain(samples, 2.0)
+print(samples)  # [0.208 0.104 0.22 ]
+```
 
 ## Run the example on Linux x86-64
 
