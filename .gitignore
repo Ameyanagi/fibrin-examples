@@ -1,0 +1,17 @@
+.build/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.fibrin/
+dist/
+wheels/
+.mypy_cache/
+cup.png
+celadon.mp4
+!bloodshot-python/media/cup.png
+!bloodshot-python/media/celadon.mp4
+*.so
+*.egg-info/
+.DS_Store

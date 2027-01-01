@@ -1,0 +1,23 @@
+namespace pyshot
+
+/// Render Celadon to a silent MP4 at 60 fps and return the number of frames written.
+/// The range starts at start and excludes stop. Both dimensions must be even.
+/// @py(nogil, signature="(path, *, start=0, stop=120, width=1920, height=1080)")
+pub fn movie(path: str, start: u64, stop: u64, width: u32, height: u32) -> u64
+    needs {
+        std.sys.Fs, std.sys.Process, std.sys.Clock, std.sys.Stdio,
+        ui.WindowHost, bloodshot.Host, bloodshot.TextHost
+    } fails { py.Error } {
+    check_path(path, ".mp4")?
+    if start >= stop || stop > 120 { fail py.value_error("expected 0 <= start < stop <= 120") }
+    let (w, h) = (pixels(width)?, pixels(height)?)
+    try {
+        let scene = bloodshot.celadon.celadon_scene()?
+        let spec = scene.spec.with_size_px(w, h)
+        let options = bloodshot.VideoRenderOptions {
+            start_frame: start, end_frame: stop, include_audio: false
+        }
+        let stats = bloodshot.render_video_with(scene, spec, path, options)?
+        stats.frames
+    } catch { e => fail py.runtime_error(e.detail) }
+}

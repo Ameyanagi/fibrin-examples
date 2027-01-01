@@ -1,0 +1,22 @@
+[project]
+name = "fibrin-examples"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "abi3audit==0.0.27",
+    "build==1.6.1",
+    "numpy>=2.3",
+    "pillow==13.0.0",
+    "pytest==9.2.0",
+    "ruff==0.17.8",
+    "twine==7.0.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["bloodshot-python/tests"]

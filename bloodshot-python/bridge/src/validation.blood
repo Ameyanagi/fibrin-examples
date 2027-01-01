@@ -1,0 +1,20 @@
+namespace pyshot
+
+priv fn pixels(n: u32) -> bloodshot.EvenPx fails { py.Error } {
+    if n >= 16u32 && n <= 7680u32 && n % 2u32 == 0u32 {
+        bloodshot.EvenPx(n)
+    } else {
+        fail py.value_error("width and height must be even integers in 16..7680")
+    }
+}
+
+priv fn check_path(path: str, suffix: str) fails { py.Error } {
+    if path.len() <= suffix.len() || !std.text.ascii_lower_str(path).ends_with(suffix) {
+        fail py.value_error("expected a file name ending in $suffix")
+    }
+    let i = 0u64
+    while i < path.len() {
+        if path.byte(i) == 0 { fail py.value_error("path contains a NUL byte") }
+        i += 1
+    }
+}

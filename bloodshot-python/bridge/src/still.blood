@@ -1,0 +1,17 @@
+namespace pyshot
+
+/// Write a Celadon frame (0–119) to a PNG. Both dimensions must be even.
+/// @py(nogil)
+pub fn still(path: str, frame: u64 = 57, width: u32 = 1920, height: u32 = 1080)
+    needs { std.sys.Fs, ui.WindowHost, bloodshot.Host }
+    fails { py.Error } {
+    check_path(path, ".png")?
+    if frame >= 120 { fail py.value_error("frame must be in 0..119") }
+    let (w, h) = (pixels(width)?, pixels(height)?)
+    try {
+        let scene = bloodshot.celadon.celadon_scene()?
+        let spec = scene.spec.with_size_px(w, h)
+        let t = bloodshot.frame_to_ns(frame, spec.fps)
+        bloodshot.render_still(scene, spec, t, path)?
+    } catch { e => fail py.runtime_error(e.detail) }
+}

@@ -1,0 +1,17 @@
+namespace pulse
+
+/// @py(borrow, nogil)
+pub fn gain(mut x: [f64], by: f64) {
+    for i in 0..x.len {
+        x[i] *= by
+    }
+}
+
+test "gain doubles both signs" (seed: u64) {
+    let n = (seed % 32768).to_f64()
+    let samples = [n, 0.0f64, -n]
+    gain(mut samples, 2.0)
+    assert samples[0] == n * 2.0
+    assert samples[1] == 0.0
+    assert samples[2] == -n * 2.0
+}

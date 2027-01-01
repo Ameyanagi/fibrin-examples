@@ -1,0 +1,19 @@
+Package {
+    name: "pyshot"
+    version: "0.1.0"
+    caps: [.Fs, .Clock, .Process, .Stdio, .Env, .Scheduler, .Net]
+    deps: [
+        Dep {
+            name: "bloodshot"
+            allow_ffi: true
+            caps: [.Fs, .Clock, .Process, .Stdio, .Env, .Scheduler, .Net]
+        }
+        Dep { name: "ui", allow_ffi: true }
+    ]
+    ffi: Ffi {
+        symbols: ["fb_*"]
+        // The desktop host normally passes these via optional ELF .deplibs.
+        // Make them explicit when linking its static archive into a Python module.
+        linux: Link { libs: ["wayland-client", "xkbcommon", "xcb", "xcb-randr", "dbus-1"] }
+    }
+}
