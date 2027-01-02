@@ -17,6 +17,8 @@ package = false
 
 [tool.ruff]
 line-length = 100
+# Source archives have no Git checkout to exclude generated editable stubs.
+extend-exclude = [".fibrin"]
 
 [tool.pytest.ini_options]
 testpaths = ["bloodshot-python/tests"]

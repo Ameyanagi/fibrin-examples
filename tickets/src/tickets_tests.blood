@@ -1,0 +1,13 @@
+namespace tickets
+
+priv fn agrees(n: i64) -> bool {
+    match try count(n) {
+        .Ok(value) => n >= 0 && value == n,
+        .Err(err) => n < 0 && err.code == n && err.message == "Count cannot be negative",
+    }
+}
+
+test "the error keeps the rejected count" (seed: u64) {
+    for n in [std.i64.MIN, -3i64, 0i64, 3i64, std.i64.MAX] { assert agrees(n) }
+    verify.property(seed: seed, trials: 256) { mut t => agrees(t.draw<i64>()) }
+}

@@ -44,7 +44,7 @@ def builder(project: Path) -> Path:
 def inputs():
     for name in ("Makefile", "README.md", "pyproject.toml", "uv.lock", ".gitignore"):
         yield ROOT / name
-    for parent in ("bloodshot-python", "pulse", "scripts"):
+    for parent in ("bloodshot-python", "pulse", "tickets", "scripts"):
         for path in sorted((ROOT / parent).rglob("*")):
             if not path.is_file() or path.is_symlink():
                 continue
@@ -53,9 +53,16 @@ def inputs():
                 for part in path.relative_to(ROOT).parts
             ):
                 continue
-            if path.suffix in {".py", ".sh", ".toml", ".blood", ".md", ".json", ".txt"} or (
-                path.parent.name in {"media", "notices"}
-            ):
+            if path.suffix in {
+                ".py",
+                ".sh",
+                ".toml",
+                ".blood",
+                ".lock",
+                ".md",
+                ".json",
+                ".txt",
+            } or (path.parent.name in {"media", "notices"}):
                 yield path
 
 

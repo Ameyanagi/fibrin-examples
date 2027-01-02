@@ -1,0 +1,18 @@
+namespace tickets
+
+/// @py(exception="ValueError")
+pub struct InputError {
+    message: str
+    code: i64
+}
+
+pub fn count(n: i64) -> i64
+    fails { InputError } {
+    if n < 0 {
+        fail InputError {
+            message: "Count cannot be negative",
+            code: n,
+        }
+    }
+    n
+}

@@ -20,16 +20,16 @@ printf -v CC '%q' "$BLOOD_CC"
 export CC
 case "${1:-wheel}" in
     wheel)
-        fibrin build --release --offline --sdist -o "$PWD/dist" "$build/workspace"
+        fibrin build --release --offline --sdist --validate -o "$PWD/dist" "$build/workspace"
         ;;
     cli)
         cd "$ROOT"
         "$BLOOD" --db "$build/cli-store" build bloodshot.celadon.main --release -o "$build/celadon"
         ;;
-    pulse)
+    verify)
         export VIRTUAL_ENV="$PWD/.venv"
-        cd pulse
-        fibrin verify --engine both --offline
+        env -u DISPLAY BLOODSHOT_TRACE=cpu BLOODSHOT_SPP=2 BLOODSHOT_CLI="$build/celadon" \
+            fibrin verify "$build/workspace" -k 'pyshot.' --binding frame_to_ns --offline --release
         ;;
     check-sdist)
         project="$(mktemp -d "$build/rebuild.XXXXXXXX")"
@@ -43,5 +43,5 @@ case "${1:-wheel}" in
           'import bloodshot; assert bloodshot.frame_to_ns(57) == 950_000_000; bloodshot.still("proof.png", width=160, height=90)'
         test -s proof.png
         ;;
-    *) echo "usage: $0 {wheel|cli|check-sdist|pulse}" >&2; exit 2 ;;
+    *) echo "usage: $0 {wheel|cli|check-sdist|verify}" >&2; exit 2 ;;
 esac

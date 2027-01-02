@@ -1,0 +1,14 @@
+[build-system]
+requires = ["fibrin==0.2.0a1"]
+build-backend = "fibrin.backend"
+
+[project]
+name = "tickets"
+version = "0.1.0"
+description = "Catch a Blood validation failure from Python"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.fibrin]
+manifest-path = "package.blood"
+rich-errors = true

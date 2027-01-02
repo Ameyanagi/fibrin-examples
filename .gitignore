@@ -13,5 +13,11 @@ celadon.mp4
 !bloodshot-python/media/cup.png
 !bloodshot-python/media/celadon.mp4
 *.so
+*.pyd
+*.dll
+*.whl
+*.a
+*.o
+*.lib
 *.egg-info/
 .DS_Store
