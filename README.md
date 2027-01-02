@@ -14,6 +14,17 @@
 
 Tickets and Pulse each have standalone instructions. Both work without the renderer. The Makefile commands use the [development setup](#develop-and-benchmark-the-examples).
 
+With Blood 0.0.30, Git, Clang and Python development headers installed, you can also build both examples directly from the extracted source. Their build requirements point to the tested Fibrin commit. Pip installs the build tools in temporary environments.
+
+```sh
+python3 -m venv .demo
+.demo/bin/python -m pip install ./tickets ./pulse
+.demo/bin/python tickets/book.py
+.demo/bin/python pulse/example.py
+```
+
+Run `make check-consumers` to build wheels from both source archives and test them in a fresh environment.
+
 ## Catch an error in Python
 
 ```python

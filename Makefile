@@ -11,7 +11,7 @@ FIBRIN_INPUTS += $(wildcard $(FIBRIN)/src/fibrin/native/*.[ch] $(FIBRIN)/src/fib
 
 .DEFAULT_GOAL := help
 .NOTPARALLEL:
-.PHONY: help setup prepare build install demo movie check check-sdist benchmark benchmark-full showcase pulse tickets verify-bloodshot package
+.PHONY: help setup prepare build install demo movie check check-sdist check-consumers benchmark benchmark-full showcase pulse tickets verify-bloodshot package
 
 help:
 	@printf '%s\n' \
@@ -26,6 +26,7 @@ help:
 	   'make benchmark-full  Benchmark the full 1080p render' \
 	   'make check        Test the public API and audit the wheel' \
 	   'make check-sdist  Rebuild in isolation from the generated source archive' \
+	   'make check-consumers  Install Pulse and Tickets from source in a clean environment' \
 	   'make package      Bundle sources, sample outputs and both wheels'
 
 .venv/.tools: pyproject.toml uv.lock Makefile $(FIBRIN_INPUTS)
@@ -73,6 +74,9 @@ check: install .build/celadon
 
 check-sdist: build
 	bash $(SCRIPTS)/build.sh check-sdist
+
+check-consumers: .venv/.tools
+	BLOOD="$(BLOOD)" $(PYTHON) scripts/check_consumers.py
 
 benchmark: install .build/celadon
 	env -u DISPLAY $(PYTHON) $(EXAMPLE)/benchmarks/run.py --output dist/benchmark.json
