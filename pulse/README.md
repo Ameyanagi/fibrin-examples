@@ -11,7 +11,7 @@ cd pulse
 blood toolchain install 0.0.30
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install numpy 'git+https://github.com/Ameyanagi/fibrin.git@289c5080e32566d0622492ab89e6dde67725deb8'
+python -m pip install numpy 'git+https://github.com/Ameyanagi/fibrin.git@966a2b5a50920506b1cd5afc381d566b5248fb13'
 fibrin verify --bindings --engine both --offline
 fibrin develop --offline
 python example.py
