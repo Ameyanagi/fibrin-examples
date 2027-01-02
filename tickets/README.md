@@ -10,7 +10,7 @@ Install [Blood and Fibrin’s native build prerequisites](https://github.com/Ame
 blood toolchain install 0.0.30
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install 'git+https://github.com/Ameyanagi/fibrin.git@966a2b5a50920506b1cd5afc381d566b5248fb13'
+python -m pip install 'git+https://github.com/Ameyanagi/fibrin.git@c7ad42be9f0d6470f4f130660f2df46cb0394c52'
 fibrin verify --engine both --bindings
 fibrin develop
 python book.py

@@ -63,7 +63,7 @@ The GitHub ZIP contains the source code. Extract it, install [uv](https://docs.a
 
 ```sh
 BLOODSHOT_TRACE=cpu BLOODSHOT_SPP=2 make demo \
-  FIBRIN=git+https://github.com/Ameyanagi/fibrin.git@966a2b5a50920506b1cd5afc381d566b5248fb13
+  FIBRIN=git+https://github.com/Ameyanagi/fibrin.git@c7ad42be9f0d6470f4f130660f2df46cb0394c52
 ```
 
 This downloads the pinned compiler and renderer, builds the Python package and runs [the two-line example](bloodshot-python/examples/still.py). Open `dist/cup.png`. To try your own call, start `.venv/bin/python` and paste the Python code above.
