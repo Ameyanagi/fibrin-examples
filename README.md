@@ -4,7 +4,31 @@
 
 **[Download the example source](https://github.com/Ameyanagi/fibrin-examples/archive/refs/heads/main.zip)** · [Build Bloodshot](#run-the-example-on-linux-x86-64) · [Read the wrapper tutorial](bloodshot-python/README.md) · [Try Pulse with NumPy](pulse/README.md)
 
-## Start with a frame
+## Pick a Python call
+
+| Python | What to learn | Run the checks |
+| --- | --- | --- |
+| [`tickets.count(-3)`](tickets/README.md) | Catch a Blood failure as a Python exception and read its fields | `make tickets` |
+| [`pulse.gain(stereo, 2.0)`](pulse/README.md) | Change a two-dimensional NumPy buffer in place or reuse an output array | `make pulse` |
+| [`bloodshot.still("cup.png", frame=57)`](bloodshot-python/README.md) | Wrap a renderer, test the result against its CLI and measure the overhead | `make check` |
+
+Tickets and Pulse each have standalone instructions. Both work without the renderer. The Makefile commands use the [development setup](#develop-and-benchmark-the-examples).
+
+## Catch an error in Python
+
+```python
+import tickets
+
+try:
+    tickets.count(-3)
+except tickets.InputError as error:
+    print(error)       # Count cannot be negative
+    print(error.code)  # -3
+```
+
+The [Blood function](tickets/src/tickets.blood) supplies the message and rejected quantity. Fibrin exposes them on a subclass of `ValueError`. Run `help(tickets.count)` to see what the caller can catch.
+
+## Render a frame
 
 [Bloodshot](https://github.com/anomalyco/bloodshot/tree/a4ad8321fb685638162e38f2cd6b572f6c2b6d7e) is a 3D renderer written in Blood. In this example a camera moves around a ceramic cup over 120 frames. Once you’ve installed the example, you can save one frame from Python.
 
@@ -28,9 +52,9 @@ The cup scene is part of the example. `"cup.png"` names the output file and `fra
 import numpy as np
 import pulse
 
-samples = np.array([0.104, 0.052, 0.110], dtype=np.float64)
-pulse.gain(samples, 2.0)
-print(samples)  # [0.208 0.104 0.22 ]
+stereo = np.array([[0.104, 0.052], [0.110, 0.054]], dtype=np.float64)
+pulse.gain(stereo, 2.0)
+assert stereo[0, 0] == 0.208
 ```
 
 ## Run the example on Linux x86-64
@@ -39,7 +63,7 @@ The GitHub ZIP contains the source code. Extract it, install [uv](https://docs.a
 
 ```sh
 BLOODSHOT_TRACE=cpu BLOODSHOT_SPP=2 make demo \
-  FIBRIN=git+https://github.com/Ameyanagi/fibrin.git@9f34ceb7af440f9896cef22f9d408af336427200
+  FIBRIN=git+https://github.com/Ameyanagi/fibrin.git@289c5080e32566d0622492ab89e6dde67725deb8
 ```
 
 This downloads the pinned compiler and renderer, builds the Python package and runs [the two-line example](bloodshot-python/examples/still.py). Open `dist/cup.png`. To try your own call, start `.venv/bin/python` and paste the Python code above.
@@ -52,7 +76,9 @@ For development, place a [Fibrin checkout](https://github.com/Ameyanagi/fibrin) 
 make showcase
 ```
 
-The first build downloads pinned inputs, prepares an isolated workspace under `.build/` and installs a release wheel into `.venv/`. It runs the extension tests, exports `dist/cup.png`, compares the CPU preview to Bloodshot’s command line, writes `dist/benchmark.json` and verifies Pulse. The build uses three compiler jobs by default. Set `BLOOD_JOBS` to change this.
+The first build downloads pinned inputs, prepares an isolated workspace under `.build/` and installs a release wheel into `.venv/`. It runs the extension tests, exports `dist/cup.png`, compares the CPU preview to Bloodshot’s command line and writes `dist/benchmark.json`. It also checks the Python bindings for Pulse, Tickets and Bloodshot’s frame clock against direct Blood calls. The build uses three compiler jobs by default. Set `BLOOD_JOBS` to change this.
+
+To run just `make pulse` or `make tickets` before setting up the renderer, install Blood 0.0.30 with `blood toolchain install 0.0.30`. After `make setup`, these commands reuse the pinned compiler in `.build/`.
 
 | Goal | Command |
 | --- | --- |
@@ -65,6 +91,8 @@ The first build downloads pinned inputs, prepares an isolated workspace under `.
 | Time a 480 × 270 preview | `make benchmark` |
 | Time a 1920 × 1080 render | `make benchmark-full` |
 | Test the borrowed-array example | `make pulse` |
+| Check the message and code of a Blood failure | `make tickets` |
+| Verify Bloodshot’s frame conversion against a direct Blood call | `make verify-bloodshot` |
 | Package this example and both wheels | `make package` |
 
 After `make install`, try `.venv/bin/python -c 'import bloodshot; help(bloodshot.still)'`. Edit the files in [bridge/src](bloodshot-python/bridge/src), then run `make install` again. Files under `.build/workspace` are replaced on the next prepare.

@@ -1,17 +1,30 @@
 namespace pulse
 
-/// @py(borrow, nogil)
+/// Scale every channel in place.
+/// @py(borrow, nd, nogil)
 pub fn gain(mut x: [f64], by: f64) {
     for i in 0..x.len {
         x[i] *= by
     }
 }
 
+/// Scale every channel into a separate output array.
+/// @py(borrow, nd, nogil, out="dest", like="x")
+pub fn gain_into(x: [f64], by: f64, mut dest: [f64]) {
+    for i in 0..x.len {
+        dest[i] = x[i] * by
+    }
+}
+
 test "gain doubles both signs" (seed: u64) {
     let n = (seed % 32768).to_f64()
     let samples = [n, 0.0f64, -n]
+    let dest = [0.0f64, 0.0f64, 0.0f64]
+    gain_into(samples, 2.0, mut dest)
+    assert samples[0] == n
     gain(mut samples, 2.0)
     assert samples[0] == n * 2.0
     assert samples[1] == 0.0
     assert samples[2] == -n * 2.0
+    assert dest == samples
 }

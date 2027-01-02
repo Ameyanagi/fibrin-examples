@@ -1,0 +1,11 @@
+namespace pyshot
+
+test "frame timestamps round down to whole nanoseconds" (seed: u64) {
+    // Keep the intermediate product in range for this independent calculation.
+    let frame = seed % 1000000
+    let expected = frame * 1000000000 / 60
+    match try frame_to_ns(frame) {
+        .Ok(value) => { assert value == expected },
+        .Err(_) => { assert false },
+    }
+}

@@ -78,3 +78,11 @@ On Linux x86-64 the supplied wheel targets standard CPython 3.11+ and needs comp
 ## 5. Check the result
 
 Run `make check` to compare frames 0, 57 and 119 with an independently built release CLI. Run `make benchmark` for the preview and `make benchmark-full` for the 1080p comparison. [Read the timing method and raw samples](benchmarks/README.md).
+
+Run `make verify-bloodshot` to check the [timestamp calculation](bridge/src/time_tests.blood) in Blood, compare `frame_to_ns` with direct Blood calls and run the Python tests against a freshly built wheel. In the prepared build environment this uses the following command.
+
+```sh
+fibrin verify .build/workspace -k 'pyshot.' --binding frame_to_ns --offline --release
+```
+
+`-k` selects the wrapper’s Blood tests from the full renderer workspace. The generated cases check timestamps, the default frame rate and Python exceptions for invalid rates and overflow. `still` and `movie` write files and use system services, so the [Python tests](tests/test_bloodshot.py) exercise them with explicit paths, dimensions and frame ranges.

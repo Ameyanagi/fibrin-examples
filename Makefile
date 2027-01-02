@@ -1,14 +1,17 @@
 PYTHON := .venv/bin/python
 FIBRIN ?= $(or $(firstword $(wildcard wheels/fibrin-*.whl)),../fibrin)
+BLOOD ?= $(or $(wildcard $(abspath .build/bloodshot/.toolchain/blood-0.0.30-c28f09053/bin/blood)),blood)
 EXAMPLE := bloodshot-python
 SCRIPTS := $(EXAMPLE)/scripts
 WHEEL := dist/bloodshot_python-0.1.0-cp311-abi3-linux_x86_64.whl
 SOURCES := $(shell find $(EXAMPLE) -type f \( -name '*.blood' -o -name '*.py' -o -name '*.toml' -o -name '*.md' -o -name '*.txt' -o -name '*.sh' -o -name '*.json' \))
 FIBRIN_INPUTS := $(wildcard $(FIBRIN)/*.toml $(FIBRIN)/src/fibrin/*.py $(filter %.whl,$(FIBRIN)))
+FIBRIN_INPUTS += $(wildcard $(FIBRIN)/src/fibrin/verification/*.py $(FIBRIN)/src/fibrin/verification/*.blood)
+FIBRIN_INPUTS += $(wildcard $(FIBRIN)/src/fibrin/native/*.[ch] $(FIBRIN)/src/fibrin/*/src/*.blood)
 
 .DEFAULT_GOAL := help
 .NOTPARALLEL:
-.PHONY: help setup prepare build install demo movie check check-sdist benchmark benchmark-full showcase pulse package
+.PHONY: help setup prepare build install demo movie check check-sdist benchmark benchmark-full showcase pulse tickets verify-bloodshot package
 
 help:
 	@printf '%s\n' \
@@ -17,6 +20,8 @@ help:
 	   'make demo         Build the extension and write dist/cup.png' \
 	   'make movie        Export a two-second 1080p movie to dist/celadon.mp4' \
 	   'make pulse        Verify the small borrowed-array example' \
+	   'make tickets      Verify exception fields and replayable checks' \
+	   'make verify-bloodshot  Compare the frame conversion with direct Blood calls' \
 	   'make benchmark    Compare the installed module and the release CLI' \
 	   'make benchmark-full  Benchmark the full 1080p render' \
 	   'make check        Test the public API and audit the wheel' \
@@ -60,8 +65,8 @@ movie: install
 	cd dist && "$(abspath $(PYTHON))" ../$(EXAMPLE)/examples/movie.py
 
 check: install .build/celadon
-	.venv/bin/ruff check $(EXAMPLE) pulse scripts
-	.venv/bin/ruff format --check $(EXAMPLE) pulse scripts
+	.venv/bin/ruff check $(EXAMPLE) pulse tickets scripts
+	.venv/bin/ruff format --check $(EXAMPLE) pulse tickets scripts
 	.venv/bin/twine check --strict dist/*.whl dist/*.tar.gz
 	.venv/bin/abi3audit --strict $(WHEEL)
 	env -u DISPLAY BLOODSHOT_TRACE=cpu BLOODSHOT_SPP=2 $(PYTHON) -m pytest -q
@@ -75,10 +80,13 @@ benchmark: install .build/celadon
 benchmark-full: install .build/celadon
 	env -u DISPLAY $(PYTHON) $(EXAMPLE)/benchmarks/run.py --case full --rounds 6 --output dist/benchmark-full.json
 
-pulse: setup
-	bash $(SCRIPTS)/build.sh pulse
+pulse tickets: .venv/.tools
+	BLOOD="$(BLOOD)" VIRTUAL_ENV="$(abspath .venv)" $(PYTHON) -m fibrin verify $@ --engine both --bindings
 
-showcase: check demo benchmark pulse
+verify-bloodshot: setup .build/celadon
+	bash $(SCRIPTS)/build.sh verify
 
-package: check pulse
+showcase: check demo benchmark pulse tickets verify-bloodshot
+
+package: check pulse tickets
 	$(PYTHON) scripts/package.py "$(FIBRIN)" "$(WHEEL)"

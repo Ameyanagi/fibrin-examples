@@ -18,7 +18,7 @@ os.environ["BLOODSHOT_SPP"] = "2"
 
 import bloodshot
 
-CLI = Path(__file__).resolve().parents[2] / ".build/celadon"
+CLI = Path(os.environ.get("BLOODSHOT_CLI", Path(__file__).resolve().parents[2] / ".build/celadon"))
 
 
 def test_api_and_typing():
@@ -66,7 +66,7 @@ def test_still_matches_cli(tmp_path, frame):
         assert image.format == "PNG" and image.size == (320, 180)
         pixels = image.convert("RGBA")
         assert pixels.getextrema()[1][1] - pixels.getextrema()[1][0] > 50
-    if CLI.is_file():
+    if "BLOODSHOT_CLI" in os.environ or CLI.is_file():
         subprocess.run(
             [CLI, "--still", expected, "--at", f"f{frame}", "--size", "320x180"], check=True
         )
@@ -75,12 +75,16 @@ def test_still_matches_cli(tmp_path, frame):
 
 
 def test_still_does_not_need_the_cli_or_compiler(tmp_path):
+    # The verifier unpacks a fresh wheel outside site-packages. Pass that same
+    # import root to the isolated process, even when an older wheel is installed.
+    root = Path(bloodshot.__file__).resolve().parent.parent
     code = (
+        "import sys; sys.path.insert(0, sys.argv[1]); "
         'import bloodshot; bloodshot.still("cup.png", width=160, height=90); '
         "assert bloodshot.frame_to_ns(57) == 950000000"
     )
     subprocess.run(
-        [sys.executable, "-I", "-c", code],
+        [sys.executable, "-I", "-c", code, str(root)],
         cwd=tmp_path,
         check=True,
         env={"PATH": "", "HOME": str(tmp_path), "BLOODSHOT_TRACE": "cpu", "BLOODSHOT_SPP": "1"},
