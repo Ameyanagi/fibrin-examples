@@ -43,6 +43,8 @@ jobs:
         run: make setup
       - name: Verify exception fields and NumPy buffers on both Blood engines
         run: make tickets pulse
+      - name: Install both examples from isolated builds without Fibrin in the runtime
+        run: make check-consumers
       - name: Audit the wheel and compare CPU renders against the Bloodshot CLI
         run: make check
       - name: Verify frame timestamps against direct Blood calls

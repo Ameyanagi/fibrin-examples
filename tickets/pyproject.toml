@@ -1,5 +1,5 @@
 [build-system]
-requires = ["fibrin==0.2.0a1"]
+requires = ["fibrin @ git+https://github.com/Ameyanagi/fibrin.git@c7ad42be9f0d6470f4f130660f2df46cb0394c52"]
 build-backend = "fibrin.backend"
 
 [project]

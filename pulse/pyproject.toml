@@ -1,5 +1,5 @@
 [build-system]
-requires = ["fibrin==0.2.0a1"]
+requires = ["fibrin @ git+https://github.com/Ameyanagi/fibrin.git@c7ad42be9f0d6470f4f130660f2df46cb0394c52"]
 build-backend = "fibrin.backend"
 
 [project]
@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "In-place audio gain written in Blood"
 readme = "README.md"
 requires-python = ">=3.11"
+dependencies = ["numpy>=1.26"]
 
 [tool.fibrin]
 toolchain = "0.0.30"
